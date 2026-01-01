@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Sammy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-papel: #fdf5e6;
+            --rosa-amor: #ff85a2;
+            --twice-pink: #f26a8d;
+            --borde-sobre: #dcc8a7;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #1a1a1a;
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('lirio.jpeg');
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            backdrop-filter: blur(8px);
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px 10px 2px 10px;
+            z-index: 1;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        #sobre-contenedor {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: #e6d5b8;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            background-image: 
+                linear-gradient(30deg, #dcc8a7 50%, transparent 50%),
+                linear-gradient(-30deg, #dcc8a7 50%, transparent 50%),
+                linear-gradient(to top, #dfcfb4 50%, transparent 50%);
+            background-size: 100% 100%;
+        }
+
+        #sobre-contenedor::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #ede0c8 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        #sobre-contenedor::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(165deg, #ede0c8 49%, #d4bf9c 50%);
+            clip-path: polygon(0 0, 100% 0, 50% 50%);
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+            z-index: 2;
+        }
+
+        #sobre-contenedor.oculto { transform: scale(0) rotate(-10deg); opacity: 0; pointer-events: none; }
+
+        .sello {
+            width: 65px;
+            height: 65px;
+            background: #b03a2e;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 28px;
+            z-index: 10;
+            box-shadow: 
+                0 4px 10px rgba(0,0,0,0.4),
+                inset 0 0 10px rgba(0,0,0,0.3);
+            border: 3px solid #922b21;
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        #sobre-contenedor p {
+            position: absolute;
+            bottom: 15px;
+            font-size: 10px;
+            color: #7d6b4d;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        .carta-wrapper {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 200;
+        }
+
+       .carta {
+        width: 360px;
+        min-height: 520px;
+        background: var(--color-papel);
+        position: relative;
+        padding: 45px;
+        padding-top: 55px;
+        box-shadow: 0 10px 60px rgba(0,0,0,0.6), inset 0 0 15px rgba(0,0,0,0.05);
+        border-radius: 4px;
+        border: 1px solid #dcc8a7;
+        border-left: 18px solid #e6d5b8; 
+
+        background-image: 
+            linear-gradient(rgba(255,0,0,0.1) 1px, transparent 1px),
+            linear-gradient(var(--lineas) 1px, transparent 1px),
+            url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+        background-size: 100% 100%, 100% 30px, auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-cerrar:hover { color: var(--rosa-amor); transform: rotate(90deg); }
+
+        .texto {
+            font-family: 'Dancing Script', cursive;
+            font-size: 23px; 
+            color: #4a3728;
+            text-align: center;
+            min-height: 350px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.3;
+            transition: opacity 0.5s ease;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Playfair Display', serif;
+            transition: 0.4s;
+        }
+        .btn-nav { background: #eee; color: #666; font-size: 14px; }
+        .btn-si { 
+            background: var(--rosa-amor); 
+            color: white; 
+            flex: 1; 
+            font-size: 22px; 
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+        }
+        .btn-si:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            border-radius: 10px;
+            border: 1px dashed var(--rosa-amor);
+            background: rgba(255,255,255,0.4);
+            padding: 15px;
+            font-family: 'Dancing Script';
+            font-size: 20px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+            resize: none;
+        }
+
+        .corazon {
+            position: absolute;
+            color: var(--rosa-amor);
+            pointer-events: none;
+            z-index: 300;
+            animation: floatUp 3s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="musica-fondo" loop>
+    <source src="https://raw.githubusercontent.com/fabidz13/Canciones/main/TWICE%20-%20YES%20or%20YES%20-%20(Sub%20Español)%20MV.mp3" type="audio/mpeg">        </audio>
+    <audio id="snd-abrir"><source src="abrir.mp3" type="audio/mpeg"></audio>
+    <audio id="snd-hoja"><source src="hoja.mp3" type="audio/mpeg"></audio>
+    <div id="sobre-contenedor" onclick="abrirCarta()">
+        <div class="sello">❤️</div>
+        <p style="position:absolute; bottom:25px; font-size:11px; color:#7d6b4d; letter-spacing: 3px; font-weight: bold;">PRESIONA PARA ABRIR</p>
+    </div>
+
+    <div class="carta-wrapper" id="interfaz-carta">
+        <div class="carta">
+            <button class="btn-cerrar" onclick="cerrarCarta()">×</button>
+            
+            <div id="seccion-lectura">
+                <div class="texto" id="contenido-texto"></div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <button class="btn btn-nav" id="btn-prev" onclick="anterior()">⇠ Atrás</button>
+                    <span id="puntero" style="font-size: 13px; color: #999; font-style: italic;"></span>
+                    <button class="btn btn-nav" id="btn-next" onclick="siguiente()">Sig. ⇢</button>
+                </div>
+            </div>
+
+            <div id="seccion-pregunta" style="display:none; text-align:center;">
+                <p style="color:var(--twice-pink); font-style:italic; margin:0; font-size: 16px;">Hey girl, I'm gonna make this simple...</p>
+                <img src="pregunta.gif" alt="Pregunta" style="max-width: 180px; margin: 20px auto;">
+                <h2 style="font-family:'Dancing Script'; font-size: 38px; color: #b03a2e; margin: 15px 0;">¿Quieres ser mi novia?</h2>
+                <p style="font-size: 14px; margin-bottom: 25px; color: #555;">It's simple, YES or YES!</p>
+                <div style="display: flex; gap: 20px;">
+                    <button class="btn btn-si" onclick="pasoFinal()">YES ❤️</button>
+                    <button class="btn btn-si" onclick="pasoFinal()">YES ❤️</button>
+                </div>
+            </div>
+
+            <div id="seccion-respuesta" style="display:none; animation: slideIn 0.8s ease;">
+                <p style="font-family:'Dancing Script'; font-size: 26px; text-align:center; color: #b03a2e;">¡Me haces el más feliz del mundo!</p>
+                <p style="text-align:center; font-size: 14px; color: #666; margin-bottom: 15px;">Déjame un mensajito aquí:</p>
+                <img src="celebracion.gif" alt="Celebración" style="max-width: 200px; margin: 20px auto; display: block">
+                <form id="miFormulario">
+                    <textarea name="mensaje" id="mensajeTexto" placeholder="Escribe aquí tu respuesta..." required></textarea>
+                    <button type="submit" id="btnEnviar" class="btn btn-si" style="width:100%">Enviar a Fabian ❤️</button>
+                </form>
+                <p id="mensajeExito" style="display:none; text-align:center; color: #2ecc71; font-weight: bold; margin-top: 10px;">
+                    ¡Tu respuesta ha sido enviada con éxito! ❤️
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let seccionActual = 'lectura';
+        let pasoActual = 0;
+        const musica = document.getElementById('musica-fondo');
+        const sndAbrir = document.getElementById('snd-abrir');
+        const sndHoja = document.getElementById('snd-hoja');
+        const mensajes = [
+            `Sammy Rizitos, desde que entraste en mi vida, todo cambió. No fue solo tu manera de ser conmigo, fue esa conexión que sentí desde el primer momento. Supe que eras una persona auténtica, llena de luz y totalmente diferente a cualquiera que haya conocido antes.<br>
+            <img src="pochaccofelis.gif" style="display:block; max-width:140px; margin:15px auto; border-radius:8px;">`,
+
+            `Cada día que paso hablando contigo, mi mundo se vuelve un poco más brillante. Me encanta cómo nuestras conversaciones fluyen y cómo logras que mi sonrisa sea verdadera, incluso en los días difíciles. Eres mi lugar seguro y mi parte favorita del día.<br>
+            <img src="garu.gif" style="display:block; max-width:140px; margin:15px auto; border-radius:8px;">`,
+
+            `Me tienes completamente cautivado. Me encantan tus rizos, tus ojitos, tu forma de ver la vida y la manera tan única en la que me haces sentir. No es solo lo que dices, sino quién eres cuando hablas conmigo; me inspiras a ser una mejor versión de mí mismo.<br>
+            <img src="Pochacoflower.gif" style="display:block; max-width:140px; margin:15px auto; border-radius:8px;">`,
+
+            `He estado guardando estos sentimientos y pensando mucho en cómo decirte lo que significas para mí. Quería que este momento fuera especial, casi tanto como tú, porque alguien como tú no merece nada menos que un detalle hecho con todo el corazón.<br>
+            <img src="pucca.gif" style="display:block; max-width:140px; margin:15px auto; border-radius:8px;">`,
+
+            `Porque después de todo este tiempo, me he dado cuenta de que no hay nada que quiera más en este mundo que caminar a tu lado, compartir risas y seguir descubriendo la magia que tienes. Eres la persona con la que quiero escribir una historia.<br>
+            <img src="pochacosonrojado.gif" style="display:block; max-width:140px; margin:15px auto; border-radius:8px;">`
+        ];
+
+        setInterval(() => {
+            const leaf = document.createElement('div');
+            leaf.classList.add('leaf');
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.animationDuration = Math.random() * 3 + 4 + 's';
+            leaf.style.background = `rgba(255, ${Math.random()*50 + 200}, ${Math.random()*50 + 200}, 0.4)`;
+            document.body.appendChild(leaf);
+            setTimeout(() => leaf.remove(), 6000);
+        }, 700);
+
+        function abrirCarta() {
+            if(sndAbrir) sndAbrir.play().catch(e => {});
+            if(musica) musica.play().catch(e => {});
+            
+            document.getElementById('sobre-contenedor').classList.add('oculto');
+            
+            setTimeout(() => {
+                const wrapper = document.getElementById('interfaz-carta');
+                wrapper.style.display = 'block';
+                setTimeout(() => wrapper.style.opacity = '1', 100);
+
+                document.getElementById('seccion-lectura').style.display = 'none';
+                document.getElementById('seccion-pregunta').style.display = 'none';
+                document.getElementById('seccion-respuesta').style.display = 'none';
+
+                if (seccionActual === 'respuesta') {
+                    const sec = document.getElementById('seccion-respuesta');
+                    sec.style.display = 'block';
+                    sec.style.opacity = '1';
+                } else if (seccionActual === 'pregunta') {
+                    const sec = document.getElementById('seccion-pregunta');
+                    sec.style.display = 'block';
+                    sec.style.opacity = '1';
+                } else {
+                    const sec = document.getElementById('seccion-lectura');
+                    sec.style.display = 'block';
+                    sec.style.opacity = '1';
+                    actualizarTexto();
+                }
+            }, 600);
+        }
+
+        function cerrarCarta() {
+            const wrapper = document.getElementById('interfaz-carta');
+            wrapper.style.opacity = '0';
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+                document.getElementById('sobre-contenedor').classList.remove('oculto');
+            }, 600);
+        }
+
+        function actualizarTexto() {
+            const txt = document.getElementById('contenido-texto');
+            txt.style.opacity = '0';
+            setTimeout(() => {
+                txt.innerHTML = mensajes[pasoActual];
+                txt.style.opacity = '1';
+                document.getElementById('btn-prev').style.visibility = pasoActual === 0 ? 'hidden' : 'visible';
+                document.getElementById('puntero').innerText = `Página ${pasoActual + 1} de ${mensajes.length}`;
+                document.getElementById('btn-next').innerText = pasoActual === mensajes.length - 1 ? "La pregunta... ⇢" : "Sig. ⇢";
+            }, 300);
+        }
+
+        function siguiente() {
+            if(sndHoja) sndHoja.play().catch(e => {});
+            if (pasoActual < mensajes.length - 1) {
+                pasoActual++;
+                actualizarTexto();
+            } else {
+                seccionActual = 'pregunta';
+                transicion(document.getElementById('seccion-lectura'), document.getElementById('seccion-pregunta'));
+            }
+        }
+
+        function anterior() {
+            sndHoja.play();
+            if (pasoActual > 0) {
+                pasoActual--;
+                actualizarTexto();
+            }
+        }
+
+        function transicion(ocultar, mostrar) {
+            ocultar.style.opacity = '0';
+            setTimeout(() => {
+                ocultar.style.display = 'none';
+                mostrar.style.display = 'block';
+                setTimeout(() => mostrar.style.opacity = '1', 50);
+            }, 400);
+        }
+
+        function pasoFinal() {
+            for(let i=0; i<40; i++) setTimeout(crearCorazon, i * 100);
+            seccionActual = 'respuesta';
+            transicion(document.getElementById('seccion-pregunta'), document.getElementById('seccion-respuesta'));
+        }
+
+        function crearCorazon() {
+            const c = document.createElement('div');
+            c.classList.add('corazon');
+            c.innerHTML = '❤️';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.bottom = '0';
+            c.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 3000);
+        }
+
+        document.getElementById('miFormulario').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('btnEnviar');
+            const mensajeExito = document.getElementById('mensajeExito');
+            const inputMensaje = document.getElementById('mensajeTexto').value;
+
+            btn.innerText = "Enviando...";
+            btn.disabled = true;
+
+            fetch("https://formspree.io/f/maqnnrel", {
+                method: "POST",
+                body: JSON.stringify({ mensaje: inputMensaje }),
+                headers: {
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json'
+                }
+            }).then(response => {
+                if (response.ok) {
+                    document.getElementById('miFormulario').style.display = 'none';
+                    mensajeExito.style.display = 'block';
+                } else {
+                    alert("Hubo un error al enviar. Intenta de nuevo.");
+                    btn.innerText = "Enviar a Fabian ❤️";
+                    btn.disabled = false;
+                }
+            }).catch(error => {
+                alert("Error de conexión.");
+                btn.innerText = "Enviar a Fabian ❤️";
+                btn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>
